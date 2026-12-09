@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07090c">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'">
   <meta name="description" content="Protótipo da R2 Sports: futevôlei em Itacaré, campeonatos e inscrição da dupla com Pix de demonstração.">
   <title>R2 Sports · Futevôlei em Itacaré</title>
   <link rel="icon" href="assets/favicon.ico">
@@ -29,8 +29,9 @@
     <section class="stage wrap" id="etapa">
       <div class="stage-grid">
         <div class="story" id="story">
-          <div class="story-bars" id="story-bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
-          <img class="story-media" id="story-media" src="assets/videos/thumb-pro.webp" alt="Atleta ataca uma bola por cima da rede. Quadro do vídeo Profissional, publicado no site atual da R2." width="480" height="853" fetchpriority="high">
+          <div class="story-bars" id="story-bars" aria-hidden="true"><span class="is-on"></span><span></span></div>
+          <video class="story-media is-on" id="story-video-0" data-index="0" width="480" height="854" poster="assets/videos/profissional-pingo-pra-tras-poster.webp" src="assets/videos/quadro-profissional.mp4" muted autoplay loop playsinline webkit-playsinline preload="auto" aria-label="Vídeo mudo em loop: categoria Profissional, pingo pra trás, do site atual da R2."></video>
+          <video class="story-media" id="story-video-1" data-index="1" width="480" height="854" poster="assets/videos/prata-semifinal-bloqueio-shark-poster.webp" src="assets/videos/quadro-prata.mp4" muted loop playsinline webkit-playsinline preload="none" aria-label="Vídeo mudo em loop: semifinal da categoria Prata, do site atual da R2."></video>
           <div class="story-shade" aria-hidden="true"></div>
           <button type="button" class="story-hit story-hit-prev" id="story-prev" aria-label="Frame anterior"></button>
           <button type="button" class="story-hit story-hit-next" id="story-next" aria-label="Próximo frame"></button>
@@ -42,8 +43,9 @@
               <span class="tag tag-line">Orla · R$ 70,00 por dupla</span>
               <span class="tag tag-ok">Vagas abertas</span>
             </div>
+            <button type="button" class="btn btn-primary story-start" id="story-start" hidden>Reproduzir</button>
             <button type="button" class="btn btn-primary story-play" id="story-play">Ver o lance</button>
-            <p class="story-count" id="story-count">1 de 4</p>
+            <p class="story-count" id="story-count">1 de 2</p>
           </div>
         </div>
         <div class="stage-copy">
@@ -59,6 +61,7 @@
         </div>
       </div>
     </section>
+    <script src="js/quadro.js"></script>
     <nav class="wrap" aria-label="Nesta página">
       <ul class="page-anchors">
         <li><a href="#etapa">A etapa</a></li>
@@ -163,7 +166,7 @@
       <p id="player-title" class="kicker tight"></p>
       <button type="button" class="btn btn-primary" id="player-close">Fechar</button>
     </div>
-    <video id="player-video" controls playsinline preload="none" poster="assets/videos/profissional-pingo-pra-tras-poster.webp"></video>
+    <video id="player-video" playsinline preload="none" poster="assets/videos/profissional-pingo-pra-tras-poster.webp"></video>
     <img id="player-still" alt="" width="1080" height="1440" hidden>
     <p id="player-note"></p>
   </dialog>

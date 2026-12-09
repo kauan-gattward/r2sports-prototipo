@@ -988,7 +988,12 @@ dialog img, dialog video {
   width: 112%;
   height: 112%;
   object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
 }
+.story-media.is-on { opacity: 1; }
+.story-start { display: none; }
+html.reduce-motion .story-start { display: inline-flex; }
 .story-shade {
   position: absolute;
   inset: 0;

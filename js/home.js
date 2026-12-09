@@ -158,7 +158,7 @@
   if (story && frames.length && !story.dataset.bound) {
     story.dataset.bound = "1";
     let index = 0;
-    const media = document.getElementById("story-media");
+    const clips = story.querySelectorAll("video.story-media");
     const kicker = document.getElementById("story-kicker");
     const play = document.getElementById("story-play");
     const count = document.getElementById("story-count");
@@ -168,18 +168,25 @@
     function show(next) {
       index = (next + frames.length) % frames.length;
       const frame = frames[index];
-      media.src = frame.thumb;
-      media.alt = frame.alt;
+      clips.forEach(function (clip, clipIndex) {
+        const on = clipIndex === index;
+        clip.classList.toggle("is-on", on);
+        if (!on) clip.pause();
+      });
       kicker.textContent = frame.kicker;
       play.textContent = frame.acao;
       count.textContent = (index + 1) + " de " + frames.length;
       if (tags) tags.hidden = index !== 0;
-      bars.forEach(function (bar, i) { bar.classList.toggle("is-on", i === index); });
+      bars.forEach(function (bar, barIndex) { bar.classList.toggle("is-on", barIndex === index); });
+      if (window.R2Quadro) window.R2Quadro.sync();
     }
 
     document.getElementById("story-prev").addEventListener("click", function () { show(index - 1); });
     document.getElementById("story-next").addEventListener("click", function () { show(index + 1); });
-    play.addEventListener("click", function () { openFrame(frames[index]); });
+    play.addEventListener("click", function () {
+      clips.forEach(function (clip) { clip.pause(); });
+      openFrame(frames[index]);
+    });
 
     if (!R.reducedMotion() && window.matchMedia("(min-width: 960px)").matches) {
       let raf = 0;
@@ -188,7 +195,8 @@
         raf = requestAnimationFrame(function () {
           raf = 0;
           const shift = Math.max(-18, Math.min(18, story.getBoundingClientRect().top * -0.035));
-          media.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0) scale(1.08)";
+          const current = story.querySelector("video.story-media.is-on");
+          if (current) current.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0) scale(1.06)";
         });
       }, { passive: true });
     }
@@ -205,6 +213,10 @@
       still.hidden = true;
       still.removeAttribute("src");
       video.hidden = false;
+      video.controls = true;
+      video.muted = false;
+      video.defaultMuted = false;
+      video.removeAttribute("muted");
       video.poster = frame.poster;
       video.preload = "metadata";
       video.src = frame.src;
@@ -240,6 +252,7 @@
         video.removeAttribute("src");
         video.load();
       }
+      if (window.R2Quadro) window.R2Quadro.sync();
     });
     player.addEventListener("click", function (event) {
       if (event.target === player) shut();

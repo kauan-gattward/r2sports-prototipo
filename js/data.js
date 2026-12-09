@@ -6,47 +6,25 @@ window.R2_DATA = {
       "exemplo": false,
       "tipo": "video",
       "kicker": "Categoria Profissional",
-      "alt": "Atleta ataca uma bola por cima da rede, em quadra de areia. Quadro do vídeo Profissional publicado no site atual da R2.",
-      "thumb": "assets/videos/thumb-pro.webp",
+      "alt": "Atleta ataca uma bola por cima da rede. Vídeo Profissional publicado no site atual da R2.",
       "poster": "assets/videos/profissional-pingo-pra-tras-poster.webp",
+      "loop": "assets/videos/quadro-profissional.mp4",
       "src": "assets/videos/profissional-pingo-pra-tras.mp4",
       "legenda": "Profissional · pingo pra trás",
-      "fonte": "Vídeo do site atual da R2. Lá ele passa mudo no quadro da etapa. Aqui abre ao tocar em Ver o lance.",
+      "fonte": "Vídeo real do site atual da R2. O arquivo publicado não tem faixa de áudio. O quadro roda mudo; Ver o lance abre o arquivo original com controles.",
       "acao": "Ver o lance"
-    },
-    {
-      "exemplo": false,
-      "tipo": "imagem",
-      "kicker": "9ª etapa · Coaraci · Ouro",
-      "alt": "Atleta de uniforme dourado aplaudindo na areia na 9ª etapa em Coaraci, categoria Ouro.",
-      "thumb": "assets/fotos/thumb-coaraci.webp",
-      "src": "assets/fotos/9a-etapa-coaraci-ouro-jogador-aplaudindo.webp",
-      "legenda": "9ª etapa · Coaraci · Ouro",
-      "fonte": "Foto e legenda do site atual da R2",
-      "acao": "Ampliar foto"
     },
     {
       "exemplo": false,
       "tipo": "video",
       "kicker": "Semifinal · Prata",
       "alt": "Dois atletas no bloqueio, sob chuva, na semifinal da categoria Prata.",
-      "thumb": "assets/videos/thumb-prata.webp",
       "poster": "assets/videos/prata-semifinal-bloqueio-shark-poster.webp",
+      "loop": "assets/videos/quadro-prata.mp4",
       "src": "assets/videos/prata-semifinal-bloqueio-shark.mp4",
       "legenda": "Semifinal · Prata",
-      "fonte": "Vídeo do site atual da R2 (arquivo prata-semifinal-bloqueio-shark).",
+      "fonte": "Vídeo real do site atual da R2 (prata-semifinal-bloqueio-shark). Também sem faixa de áudio.",
       "acao": "Ver o lance"
-    },
-    {
-      "exemplo": false,
-      "tipo": "imagem",
-      "kicker": "Pódio feminino · 8ª etapa · Itapé",
-      "alt": "Duas atletas com troféus depois do pódio feminino da 8ª etapa em Itapé.",
-      "thumb": "assets/fotos/thumb-itape.webp",
-      "src": "assets/fotos/8a-etapa-itape-feminino-podio.webp",
-      "legenda": "Pódio feminino · 8ª etapa · Itapé",
-      "fonte": "Foto e legenda do site atual da R2",
-      "acao": "Ampliar foto"
     }
   ],
   "contato": {
