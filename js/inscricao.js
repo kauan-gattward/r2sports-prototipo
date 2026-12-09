@@ -480,6 +480,10 @@
 
   function ir(step) {
     state.errors = {};
+    const order = steps.map(function (item) { return item.id; });
+    const from = order.indexOf(state.step);
+    const to = order.indexOf(step);
+    root.style.setProperty("--step-x", to < from ? "-18px" : "18px");
     state.step = step;
     syncUrl();
     render();

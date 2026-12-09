@@ -2,6 +2,17 @@
 
 Proposta de site para a R2 Sports apresentar o circuito, listar campeonatos e inscrever a dupla com Pix automático. Tudo está em português. É um site estático, sem build, para o GitHub Pages.
 
+## Desktop e mobile
+
+Não é o mesmo layout só encolhido.
+
+- **Desktop (a partir de 960px).** Barra no topo, com a marca à esquerda e os links à direita, no espírito da página da etapa no site atual. O quadro da etapa fica grudado à esquerda (stories: vídeo, fotos e o botão Ver o lance). O texto, a taxa e os fatos ficam à direita. As categorias viram uma lista larga. Na inscrição, os passos ficam numa coluna fixa ao lado da ficha.
+- **Mobile.** O quadro ocupa a altura da tela, com selos em cima da imagem, como no site atual. Não há menu hambúrguer: a navegação é uma barra inferior (Início, Etapas, Inscrever, Instagram). A ficha de inscrição ocupa a tela inteira, um passo por vez.
+
+O quadro repete os quatro frames públicos do carrossel do site atual. O primeiro e o terceiro são vídeos reais (`profissional-pingo-pra-tras` e `prata-semifinal-bloqueio-shark`). Eles não tocam sozinhos. Ver o lance abre um modal com pôster, controle de reprodução e botão Fechar. O arquivo só começa a carregar nesse clique. Sem áudio automático.
+
+Transições entre páginas usam a View Transitions API do navegador, com as animações desligadas quando a pessoa pede menos movimento. Entrada das seções, troca de passo da inscrição e um parallax leve no quadro (só desktop) usam `transform` e `opacity`.
+
 ## O que o protótipo mostra
 
 Três páginas:

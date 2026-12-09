@@ -152,4 +152,99 @@
     cta.href = "inscricao.html?campeonato=" + camp.id;
     cta.textContent = "Inscrever dupla · " + R.taxa();
   }
+
+  const story = document.getElementById("story");
+  const frames = data.stories || [];
+  if (story && frames.length && !story.dataset.bound) {
+    story.dataset.bound = "1";
+    let index = 0;
+    const media = document.getElementById("story-media");
+    const kicker = document.getElementById("story-kicker");
+    const play = document.getElementById("story-play");
+    const count = document.getElementById("story-count");
+    const tags = document.getElementById("story-tags");
+    const bars = document.querySelectorAll("#story-bars span");
+
+    function show(next) {
+      index = (next + frames.length) % frames.length;
+      const frame = frames[index];
+      media.src = frame.thumb;
+      media.alt = frame.alt;
+      kicker.textContent = frame.kicker;
+      play.textContent = frame.acao;
+      count.textContent = (index + 1) + " de " + frames.length;
+      if (tags) tags.hidden = index !== 0;
+      bars.forEach(function (bar, i) { bar.classList.toggle("is-on", i === index); });
+    }
+
+    document.getElementById("story-prev").addEventListener("click", function () { show(index - 1); });
+    document.getElementById("story-next").addEventListener("click", function () { show(index + 1); });
+    play.addEventListener("click", function () { openFrame(frames[index]); });
+
+    if (!R.reducedMotion() && window.matchMedia("(min-width: 960px)").matches) {
+      let raf = 0;
+      window.addEventListener("scroll", function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          const shift = Math.max(-18, Math.min(18, story.getBoundingClientRect().top * -0.035));
+          media.style.transform = "translate3d(0," + shift.toFixed(2) + "px,0) scale(1.08)";
+        });
+      }, { passive: true });
+    }
+  }
+
+  function openFrame(frame) {
+    const dialog = document.getElementById("player");
+    const video = document.getElementById("player-video");
+    const still = document.getElementById("player-still");
+    if (!dialog || !video || !still) return;
+    document.getElementById("player-title").textContent = frame.legenda;
+    document.getElementById("player-note").textContent = frame.fonte;
+    if (frame.tipo === "video") {
+      still.hidden = true;
+      still.removeAttribute("src");
+      video.hidden = false;
+      video.poster = frame.poster;
+      video.preload = "metadata";
+      video.src = frame.src;
+    } else {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video.hidden = true;
+      still.hidden = false;
+      still.src = frame.src;
+      still.alt = frame.alt;
+    }
+    if (!dialog.open) dialog.showModal();
+    document.getElementById("player-close").focus();
+  }
+
+  const player = document.getElementById("player");
+  if (player && !player.dataset.bound) {
+    player.dataset.bound = "1";
+    const video = document.getElementById("player-video");
+    function shut() {
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+      if (player.open) player.close();
+    }
+    document.getElementById("player-close").addEventListener("click", shut);
+    player.addEventListener("close", function () {
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+    });
+    player.addEventListener("click", function (event) {
+      if (event.target === player) shut();
+    });
+  }
+
+  if (R.reveal) R.reveal();
 })();

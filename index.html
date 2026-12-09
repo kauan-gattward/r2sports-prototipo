@@ -9,10 +9,10 @@
   <meta name="description" content="Protótipo da R2 Sports: futevôlei em Itacaré, campeonatos e inscrição da dupla com Pix de demonstração.">
   <title>R2 Sports · Futevôlei em Itacaré</title>
   <link rel="icon" href="assets/favicon.ico">
-  <link rel="preload" as="image" href="assets/fotos/hero-coaraci.webp">
+  <link rel="preload" as="image" href="assets/videos/thumb-pro.webp">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body data-page="inicio" class="has-cta">
+<body data-page="inicio" class="has-tabs">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <p class="demo-banner">Protótipo de proposta · demonstração · nada é cobrado</p>
   <header class="site-header">
@@ -26,30 +26,37 @@
     </nav>
   </header>
   <main id="conteudo">
-    <section class="hero wrap" id="hero">
-      <div class="hero-grid">
-        <div>
-          <img class="hero-logo" src="assets/marca/logo-r2.webp" alt="" width="320" height="263">
-          <p class="kicker">Futevôlei · Itacaré (BA)</p>
+    <section class="stage wrap" id="etapa">
+      <div class="stage-grid">
+        <div class="story" id="story">
+          <div class="story-bars" id="story-bars" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+          <img class="story-media" id="story-media" src="assets/videos/thumb-pro.webp" alt="Atleta ataca uma bola por cima da rede. Quadro do vídeo Profissional, publicado no site atual da R2." width="480" height="853" fetchpriority="high">
+          <div class="story-shade" aria-hidden="true"></div>
+          <button type="button" class="story-hit story-hit-prev" id="story-prev" aria-label="Frame anterior"></button>
+          <button type="button" class="story-hit story-hit-next" id="story-next" aria-label="Próximo frame"></button>
+          <div class="story-ui">
+            <p class="story-kicker" id="story-kicker">Categoria Profissional</p>
+            <div class="story-tags" id="story-tags">
+              <span class="tag tag-light">Etapa Itacaré</span>
+              <span class="tag tag-gold">18 a 19 dez</span>
+              <span class="tag tag-line">Orla · R$ 70,00 por dupla</span>
+              <span class="tag tag-ok">Vagas abertas</span>
+            </div>
+            <button type="button" class="btn btn-primary story-play" id="story-play">Ver o lance</button>
+            <p class="story-count" id="story-count">1 de 4</p>
+          </div>
+        </div>
+        <div class="stage-copy">
+          <p class="kicker">Etapa</p>
           <h1 class="display">Circuito Regional Sanport de Futevôlei</h1>
-          <p class="lede">A R2 Sports organiza a etapa na orla. Inscrição por dupla, só quem está na lista de classificadas. O Pix desta proposta é automático — e, aqui, só uma demonstração.</p>
+          <p class="lede">18 a 19 de dezembro de 2026 · Itacaré (BA). Inscrição por dupla, só quem está na lista de classificadas. O Pix desta proposta é automático — e, aqui, só uma demonstração.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="inscricao.html?campeonato=sanport-itacare-2026">Inscrever dupla</a>
             <a class="btn btn-ghost" href="campeonatos.html">Campeonatos</a>
           </div>
-          <div class="ticket-date">
-            <strong>18–19 dez 2026</strong>
-            <div>
-              <b>18 a 19 de dezembro de 2026</b>
-              <span>Orla · Itacaré (BA) · início 8h30</span>
-              <span>30 de novembro, às 8h, até 12 de dezembro, às 23h59</span>
-            </div>
-          </div>
+          <p class="note">Em Avançado, Intermediário Ouro, Intermediário Prata, Misto C, Feminino, Sub19 e Kids, só jogam as duplas classificadas no ranking. Na inscrição, escolha a sua na lista.</p>
+          <div class="fact-grid" id="fatos"></div>
         </div>
-        <figure class="hero-photo">
-          <img src="assets/fotos/hero-coaraci.webp" alt="Atleta de uniforme dourado aplaudindo na areia. Foto da 9ª etapa em Coaraci, categoria Ouro, no site atual da R2. Não é uma foto da Orla de Itacaré." width="800" height="1067" fetchpriority="high">
-          <figcaption>9ª etapa · Coaraci · Ouro · foto do site atual. A etapa em cartaz é em Itacaré.</figcaption>
-        </figure>
       </div>
     </section>
     <nav class="wrap" aria-label="Nesta página">
@@ -65,19 +72,12 @@
       </ul>
     </nav>
 
-    <section class="section wrap" id="etapa">
-      <div class="section-head">
-        <h2>A etapa</h2>
-        <p>Dados publicados no site atual da R2 para o Circuito Regional Sanport de Futevôlei.</p>
-      </div>
-      <div class="fact-grid" id="fatos"></div>
-    </section>
     <script src="js/config.js"></script>
     <script src="js/data.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/home.js"></script>
 
-    <section class="section wrap" id="categorias-secao">
+    <section class="section wrap reveal" id="categorias-secao">
       <div class="section-head">
         <h2>Categorias e vagas</h2>
         <p>O teto de cada categoria é o real. As vagas restantes são exemplo, para mostrar lotação e categoria esgotada.</p>
@@ -86,7 +86,7 @@
     </section>
     <script src="js/home.js"></script>
 
-    <section class="section wrap" id="como-funciona">
+    <section class="section wrap reveal" id="como-funciona">
       <div class="section-head">
         <h2>Como a inscrição funciona hoje</h2>
         <p>Texto do site atual. O pagamento ainda é manual.</p>
@@ -102,7 +102,7 @@
     </section>
     <script src="js/home.js"></script>
 
-    <section class="section wrap" id="quem-e">
+    <section class="section wrap reveal" id="quem-e">
       <div class="section-head">
         <h2>Quem é a R2</h2>
       </div>
@@ -110,7 +110,7 @@
     </section>
     <script src="js/home.js"></script>
 
-    <section class="section wrap" id="circuito">
+    <section class="section wrap reveal" id="circuito">
       <div class="section-head">
         <h2>Pelo circuito</h2>
         <p>O que tem fonte veio do site atual ou da imprensa. O card com selo Exemplo é fictício.</p>
@@ -119,7 +119,7 @@
     </section>
     <script src="js/home.js"></script>
 
-    <section class="section wrap" id="galeria-secao">
+    <section class="section wrap reveal" id="galeria-secao">
       <div class="section-head">
         <h2>Galeria</h2>
         <p>Fotos e vídeos copiados do site atual, com as legendas de lá. O espaço vazio é exemplo.</p>
@@ -128,7 +128,7 @@
     </section>
     <script src="js/home.js"></script>
 
-    <section class="section wrap" id="patrocinadores-secao">
+    <section class="section wrap reveal" id="patrocinadores-secao">
       <div class="section-head">
         <h2>Patrocinadores</h2>
         <p>A R2 não publicou um quadro de patrocinadores neste material. Os nomes abaixo são fictícios, só para mostrar a seção. Sanport aparece no nome do circuito, e aqui não vira logo inventado.</p>
@@ -152,7 +152,21 @@
     <p>Protótipo de proposta para a R2 Sports. Feito para apresentação. Nenhum pagamento é processado.</p>
     <p>Logo, cores, fotos e vídeos: site atual em <a href="https://portalr2sports.vercel.app/">portalr2sports.vercel.app</a>.</p>
   </footer>
-  <div class="mobile-cta"><a class="btn btn-primary" id="cta-fixo" href="inscricao.html">Inscrever dupla</a></div>
+  <nav class="tabbar" aria-label="Atalhos">
+    <a href="index.html" data-nav="inicio">Início</a>
+    <a href="campeonatos.html" data-nav="campeonatos">Etapas</a>
+    <a href="inscricao.html?campeonato=sanport-itacare-2026" data-nav="inscricao">Inscrever</a>
+    <a href="https://www.instagram.com/r.2sports/" data-nav="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </nav>
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="dialog-bar">
+      <p id="player-title" class="kicker tight"></p>
+      <button type="button" class="btn btn-primary" id="player-close">Fechar</button>
+    </div>
+    <video id="player-video" controls playsinline preload="none" poster="assets/videos/profissional-pingo-pra-tras-poster.webp"></video>
+    <img id="player-still" alt="" width="1080" height="1440" hidden>
+    <p id="player-note"></p>
+  </dialog>
   <dialog id="lightbox">
     <div class="dialog-bar">
       <button class="btn btn-ghost" type="button" id="lightbox-prev">Anterior</button>

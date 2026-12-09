@@ -122,6 +122,28 @@
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
+  function reveal() {
+    const nodes = document.querySelectorAll(".reveal:not(.is-ready)");
+    if (!nodes.length) return;
+    if (reducedMotion() || !("IntersectionObserver" in window)) {
+      nodes.forEach(function (node) { node.classList.add("is-in", "is-ready"); });
+      return;
+    }
+    if (!window.__r2io) {
+      window.__r2io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          window.__r2io.unobserve(entry.target);
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    }
+    nodes.forEach(function (node) {
+      node.classList.add("is-ready");
+      window.__r2io.observe(node);
+    });
+  }
+
   function setupNav() {
     const page = document.body.dataset.page;
     document.querySelectorAll("[data-nav]").forEach(function (link) {
@@ -163,9 +185,12 @@
     duplaOcupada: duplaOcupada,
     duplas: duplas,
     reducedMotion: reducedMotion,
+    reveal: reveal,
     cfg: cfg,
     data: data
   };
 
+  document.documentElement.classList.add("js");
   setupNav();
+  reveal();
 })();
