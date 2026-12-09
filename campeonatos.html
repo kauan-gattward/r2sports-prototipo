@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090c">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="description" content="Campeonatos da R2 Sports: etapa real em Itacaré e eventos de exemplo, com vagas e status.">
+  <title>Campeonatos · R2 Sports</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="campeonatos" class="has-cta">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo-banner">Protótipo de proposta · demonstração · nada é cobrado</p>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="assets/marca/logo-r2.webp" alt="R2 Sports" width="320" height="263"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="nav">
+      <a href="index.html" data-nav="inicio">Início</a>
+      <a href="campeonatos.html" data-nav="campeonatos">Campeonatos</a>
+      <a href="inscricao.html" data-nav="inscricao">Inscrição</a>
+      <a href="https://www.instagram.com/r.2sports/" data-nav="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="wrap">
+    <header class="page-intro">
+      <p class="kicker">Calendário do protótipo</p>
+      <h1>Campeonatos</h1>
+      <p class="lede">A etapa Sanport em Itacaré é real. Os outros cards são exemplo, inclusive um com inscrições encerradas. O teto de vagas é o do regulamento atual. O quanto ainda resta é ilustrativo e muda se você concluir uma inscrição de demonstração nesta aba.</p>
+      <p><button class="btn btn-ghost" type="button" id="reset-vagas">Restaurar vagas de exemplo</button></p>
+    </header>
+    <section class="section tight">
+      <div class="event-list" id="lista-campeonatos"></div>
+    </section>
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/campeonatos.js"></script>
+  </main>
+  <footer class="site-footer wrap">
+    <p>Protótipo de proposta para a R2 Sports. Nenhum pagamento é processado.</p>
+    <p>Site atual: <a href="https://portalr2sports.vercel.app/">portalr2sports.vercel.app</a>.</p>
+  </footer>
+  <div class="mobile-cta"><a class="btn btn-primary" href="inscricao.html?campeonato=sanport-itacare-2026">Inscrever dupla</a></div>
+</body>
+</html>

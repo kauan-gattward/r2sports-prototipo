@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090c">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'none'; img-src 'self' data:; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; upgrade-insecure-requests">
+  <meta name="description" content="Protótipo da R2 Sports: futevôlei em Itacaré, campeonatos e inscrição da dupla com Pix de demonstração.">
+  <title>R2 Sports · Futevôlei em Itacaré</title>
+  <link rel="icon" href="assets/favicon.ico">
+  <link rel="preload" as="image" href="assets/fotos/hero-coaraci.webp">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="inicio" class="has-cta">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <p class="demo-banner">Protótipo de proposta · demonstração · nada é cobrado</p>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="assets/marca/logo-r2.webp" alt="R2 Sports" width="320" height="263"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="nav">
+      <a href="index.html" data-nav="inicio">Início</a>
+      <a href="campeonatos.html" data-nav="campeonatos">Campeonatos</a>
+      <a href="inscricao.html" data-nav="inscricao">Inscrição</a>
+      <a href="https://www.instagram.com/r.2sports/" data-nav="instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </nav>
+  </header>
+  <main id="conteudo">
+    <section class="hero wrap" id="hero">
+      <div class="hero-grid">
+        <div>
+          <img class="hero-logo" src="assets/marca/logo-r2.webp" alt="" width="320" height="263">
+          <p class="kicker">Futevôlei · Itacaré (BA)</p>
+          <h1 class="display">Circuito Regional Sanport de Futevôlei</h1>
+          <p class="lede">A R2 Sports organiza a etapa na orla. Inscrição por dupla, só quem está na lista de classificadas. O Pix desta proposta é automático — e, aqui, só uma demonstração.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="inscricao.html?campeonato=sanport-itacare-2026">Inscrever dupla</a>
+            <a class="btn btn-ghost" href="campeonatos.html">Campeonatos</a>
+          </div>
+          <div class="ticket-date">
+            <strong>18–19 dez 2026</strong>
+            <div>
+              <b>18 a 19 de dezembro de 2026</b>
+              <span>Orla · Itacaré (BA) · início 8h30</span>
+              <span>30 de novembro, às 8h, até 12 de dezembro, às 23h59</span>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/fotos/hero-coaraci.webp" alt="Atleta de uniforme dourado aplaudindo na areia. Foto da 9ª etapa em Coaraci, categoria Ouro, no site atual da R2. Não é uma foto da Orla de Itacaré." width="800" height="1067" fetchpriority="high">
+          <figcaption>9ª etapa · Coaraci · Ouro · foto do site atual. A etapa em cartaz é em Itacaré.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <nav class="wrap" aria-label="Nesta página">
+      <ul class="page-anchors">
+        <li><a href="#etapa">A etapa</a></li>
+        <li><a href="#categorias">Categorias</a></li>
+        <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#quem-e">Quem é a R2</a></li>
+        <li><a href="#circuito">Pelo circuito</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#patrocinadores">Patrocinadores</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <section class="section wrap" id="etapa">
+      <div class="section-head">
+        <h2>A etapa</h2>
+        <p>Dados publicados no site atual da R2 para o Circuito Regional Sanport de Futevôlei.</p>
+      </div>
+      <div class="fact-grid" id="fatos"></div>
+    </section>
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/home.js"></script>
+
+    <section class="section wrap" id="categorias-secao">
+      <div class="section-head">
+        <h2>Categorias e vagas</h2>
+        <p>O teto de cada categoria é o real. As vagas restantes são exemplo, para mostrar lotação e categoria esgotada.</p>
+      </div>
+      <div class="cat-grid" id="categorias"></div>
+    </section>
+    <script src="js/home.js"></script>
+
+    <section class="section wrap" id="como-funciona">
+      <div class="section-head">
+        <h2>Como a inscrição funciona hoje</h2>
+        <p>Texto do site atual. O pagamento ainda é manual.</p>
+      </div>
+      <div class="split">
+        <ol class="steps" id="hoje"></ol>
+        <article class="proposal">
+          <h3>Proposta deste protótipo</h3>
+          <p class="hint">Isto ainda não existe no site da R2. É o fluxo que a proposta demonstra.</p>
+          <ol class="steps" id="proposta"></ol>
+        </article>
+      </div>
+    </section>
+    <script src="js/home.js"></script>
+
+    <section class="section wrap" id="quem-e">
+      <div class="section-head">
+        <h2>Quem é a R2</h2>
+      </div>
+      <div id="sobre"></div>
+    </section>
+    <script src="js/home.js"></script>
+
+    <section class="section wrap" id="circuito">
+      <div class="section-head">
+        <h2>Pelo circuito</h2>
+        <p>O que tem fonte veio do site atual ou da imprensa. O card com selo Exemplo é fictício.</p>
+      </div>
+      <div class="history" id="historico"></div>
+    </section>
+    <script src="js/home.js"></script>
+
+    <section class="section wrap" id="galeria-secao">
+      <div class="section-head">
+        <h2>Galeria</h2>
+        <p>Fotos e vídeos copiados do site atual, com as legendas de lá. O espaço vazio é exemplo.</p>
+      </div>
+      <div class="gallery" id="galeria"></div>
+    </section>
+    <script src="js/home.js"></script>
+
+    <section class="section wrap" id="patrocinadores-secao">
+      <div class="section-head">
+        <h2>Patrocinadores</h2>
+        <p>A R2 não publicou um quadro de patrocinadores neste material. Os nomes abaixo são fictícios, só para mostrar a seção. Sanport aparece no nome do circuito, e aqui não vira logo inventado.</p>
+      </div>
+      <div class="sponsor-grid" id="patrocinadores"></div>
+    </section>
+    <script src="js/home.js"></script>
+
+    <section class="section wrap" id="contato">
+      <div class="section-head">
+        <h2>Contato</h2>
+      </div>
+      <article class="contact-card">
+        <p>Dúvidas sobre a etapa? Fale com a R2 Sports no Instagram.</p>
+        <p class="hint">O número de WhatsApp da organização não está publicado no site atual. Este protótipo não inventa telefone.</p>
+        <a class="btn btn-primary" href="https://www.instagram.com/r.2sports/" target="_blank" rel="noopener noreferrer">@r.2sports</a>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer wrap">
+    <p>Protótipo de proposta para a R2 Sports. Feito para apresentação. Nenhum pagamento é processado.</p>
+    <p>Logo, cores, fotos e vídeos: site atual em <a href="https://portalr2sports.vercel.app/">portalr2sports.vercel.app</a>.</p>
+  </footer>
+  <div class="mobile-cta"><a class="btn btn-primary" id="cta-fixo" href="inscricao.html">Inscrever dupla</a></div>
+  <dialog id="lightbox">
+    <div class="dialog-bar">
+      <button class="btn btn-ghost" type="button" id="lightbox-prev">Anterior</button>
+      <button class="btn btn-ghost" type="button" id="lightbox-next">Próxima</button>
+      <button class="btn btn-primary" type="button" id="lightbox-close">Fechar</button>
+    </div>
+    <div id="lightbox-body"></div>
+    <p id="lightbox-caption"></p>
+  </dialog>
+  <script src="js/home.js"></script>
+</body>
+</html>
